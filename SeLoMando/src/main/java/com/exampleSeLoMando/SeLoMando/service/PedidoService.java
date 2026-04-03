@@ -19,23 +19,26 @@ public class PedidoService {
     }
 
     public Pedido savePedido(Pedido pedido) {
+        int montoFinal = calcularMontoFinal(pedido.getRut_cliente(), pedido.getMonto_neto());
+        pedido.setMonto_final(montoFinal);
         return pedidoRepository.guardar(pedido);
     }
 
-    /*     // sacamos equipaje y colocamos string
-    public String saveEquipaje(Equipaje equipaje) {
-    // primero colocar o llamar a la validacion o metodo
-    String resultado = equipajeRepository.restriccion(equipaje);
+    public int calcularMontoFinal(String rut, Integer monto_neto) {
+        int cantPedidos = pedidoRepository.historialClientes(rut);
+        int desc = 0;
 
-    if ("no".equals(resultado)) {
-      // if return no en la validacion o metodo del repository,
-      // retornamos un mensaje de limite.
-      return "Se ha alcanzado el límite de capacidad (500 kg). No se puede registrar más equipaje.";
+        if (cantPedidos < 3) {
+            desc = 0;
+        } else if (cantPedidos >= 3 && cantPedidos <= 5) {
+            desc = 5;
+        } else if (cantPedidos > 5) {
+            desc = 10;
+        }
+        int montoFinal = monto_neto - (monto_neto * desc / 100);
+        return montoFinal;
     }
-        equipajeRepository.guardar(equipaje);
-        return "Equipaje registrado correctamente.";
-    }*/
-    
+
 
     public Pedido updatePedido(Pedido pedido) {
         return pedidoRepository.actualizar(pedido);
@@ -51,4 +54,9 @@ public class PedidoService {
         return pedidoRepository.buscarPorId(id);
     }
 
+    public int getHistorialClientes(String rut) {
+        return pedidoRepository.historialClientes(rut);
+    }
+
 }
+

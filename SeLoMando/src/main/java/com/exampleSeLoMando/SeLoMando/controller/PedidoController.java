@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.exampleSeLoMando.SeLoMando.model.Pedido;
 import com.exampleSeLoMando.SeLoMando.service.PedidoService;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController
 @RequestMapping("api/v1/pedidos")
@@ -47,6 +49,13 @@ public class PedidoController {
     @DeleteMapping("{id}")
     public String eliminarPedido(@PathVariable Integer id){
         return pedidoService.deletePedido(id);
+        
     }
+
+    @GetMapping("/historial/{rut_cliente}")
+    public int historialClientes(@PathVariable String rut_cliente) {
+        return pedidoService.getHistorialClientes(rut_cliente);
+    }
+    
 
 }

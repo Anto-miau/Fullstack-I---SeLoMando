@@ -22,4 +22,7 @@ public class Pedido {
     @NotNull
     private Integer monto_neto;
 
+    @NotNull
+    private Integer monto_final;
+
 }

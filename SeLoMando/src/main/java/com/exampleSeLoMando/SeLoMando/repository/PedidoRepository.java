@@ -76,4 +76,14 @@ public class PedidoRepository {
         }
     } 
 
+    public int historialClientes(String rut) {
+        int contador = 0;
+        for (Pedido pedido : listaPedidos) {
+            if (pedido.getRut_cliente().equals(rut)) {
+                contador += 1;
+            }
+        }
+        return contador;
+    }
+
 }
